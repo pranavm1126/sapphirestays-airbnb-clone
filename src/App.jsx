@@ -9,7 +9,8 @@ import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import './App.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL
+  || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api')
 const formatPrice = (price, country = '') =>
   country === 'India'
     ? `₹${Number(price).toLocaleString('en-IN')}`
